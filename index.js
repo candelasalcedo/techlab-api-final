@@ -28,5 +28,12 @@ app.use('/auth', authRouter);
 app.use((req, res) => res.status(404).json({ error: 'Ruta no encontrada.' }));
 app.use(errorHandler);
 
-const port = Number(process.env.PORT) || 3000;
-app.listen(port, () => console.log(`API en http://localhost:${port}`));
+export default app;
+
+if (!process.env.VERCEL) {
+  const port = Number(process.env.PORT) || 3000;
+
+  app.listen(port, () => {
+    console.log(`API en http://localhost:${port}`);
+  });
+}
