@@ -1,15 +1,34 @@
+
 import 'dotenv/config';
-import { initializeApp, getApps, applicationDefault } from 'firebase-admin/app';
+
+import {
+  initializeApp,
+  getApps,
+  applicationDefault,
+  cert
+} from 'firebase-admin/app';
+
 import { getFirestore } from 'firebase-admin/firestore';
 
-// Firebase Admin usa credenciales de servicio y opera en el servidor.
-// No exponer GOOGLE_APPLICATION_CREDENTIALS ni la clave privada al frontend.
+// En Vercel usamos las credenciales de una variable privada.
+// Localmente seguimos usando serviceAccountKey.json.
+
 if (!getApps().length) {
+  const encodedCredentials =
+    process.env.FIREBASE_SERVICE_ACCOUNT_BASE64;
+
+  const credential = encodedCredentials
+    ? cert(
+        JSON.parse(
+          Buffer.from(encodedCredentials, 'base64')
+            .toString('utf8')
+        )
+      )
+    : applicationDefault();
+
   initializeApp({
-    credential: applicationDefault(),
-    ...(process.env.FIREBASE_PROJECT_ID
-      ? { projectId: process.env.FIREBASE_PROJECT_ID }
-      : {}),
+    credential,
+    projectId: process.env.FIREBASE_PROJECT_ID
   });
 }
 
