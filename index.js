@@ -1,4 +1,5 @@
 
+
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
@@ -36,6 +37,11 @@ app.use(bodyParser.json({ limit: '100kb' }));
 
 // Mostrar el frontend desde la carpeta public
 app.use(express.static('public'));
+
+// Redirigir la ruta principal al frontend
+app.get('/', (req, res) => {
+  res.redirect(302, '/index.html');
+});
 
 // Rutas de la API REST
 app.use('/api/products', productsRouter);
