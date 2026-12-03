@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <title>TechLab · Administrador de productos</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">T</span><span>TechLab <small>Gestión de productos</small></span></div>
+    <div class="user-actions"><span id="session-label" class="session-label">Modo consulta</span><button id="logout-button" class="button button-outline hidden" type="button">Cerrar sesión</button></div>
+  </header>
+  <main class="layout">
+    <section class="intro"><div><p class="eyebrow">PANEL DE ADMINISTRACIÓN</p><h1>Catálogo de productos</h1><p class="subtitle">Consultá el catálogo o iniciá sesión para administrar los productos de tu tienda.</p></div><button id="new-button" class="button button-primary hidden" type="button">+ Nuevo producto</button></section>
+    <div id="notice" class="notice hidden" role="status" aria-live="polite"></div>
+    <section id="login-section" class="login-panel" aria-labelledby="login-title">
+      <div class="login-copy"><span class="login-symbol" aria-hidden="true">🔐</span><h2 id="login-title">Acceso de administrador</h2><p>Iniciá sesión para crear, editar o eliminar productos. También podés consultar el catálogo sin ingresar.</p></div>
+      <form id="login-form" class="login-form"><label for="login-email">Correo electrónico</label><input id="login-email" name="email" type="email" autocomplete="username" placeholder="example@example.com" required><label for="login-password">Contraseña</label><input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required><button class="button button-primary" type="submit">Ingresar</button><p id="login-error" class="field-error" role="alert"></p></form>
+    </section>
+    <section class="stats" aria-label="Resumen del catálogo"><div class="stat"><span>Productos</span><strong id="total-products">—</strong></div><div class="stat"><span>Categorías</span><strong id="total-categories">—</strong></div><div class="stat"><span>Unidades en stock</span><strong id="total-stock">—</strong></div></section>
+    <section class="catalog" aria-labelledby="products-title"><div class="section-head"><div><h2 id="products-title">Productos disponibles</h2><p id="product-count" class="muted">Cargando catálogo…</p></div><div class="tools"><label class="visually-hidden" for="search">Buscar productos</label><input id="search" type="search" placeholder="Buscar productos…" autocomplete="off"><button id="refresh-button" type="button" class="button button-outline">Actualizar</button></div></div><div id="products-list" class="product-list"><p class="empty-state">Cargando productos…</p></div></section>
+    <footer>Proyecto Final · Candela Salcedo</footer>
+  </main>
+  <dialog id="product-dialog" aria-labelledby="form-title"><form id="product-form" class="product-form"><div class="dialog-header"><div><p class="eyebrow">ADMINISTRAR CATÁLOGO</p><h2 id="form-title">Nuevo producto</h2></div><button class="icon-button" id="close-dialog" type="button" aria-label="Cerrar">×</button></div><label for="product-title">Nombre del producto</label><input id="product-title" type="text" required maxlength="120" placeholder="Ej.: Mouse Logitech"><div class="two-cols"><div><label for="product-price">Precio</label><input id="product-price" type="number" min="0" step="any" required placeholder="25000"></div><div><label for="product-stock">Stock</label><input id="product-stock" type="number" min="0" step="1" required placeholder="10"></div></div><label for="product-category">Categoría</label><input id="product-category" type="text" required maxlength="80" placeholder="Ej.: tecnologia"><p id="form-error" class="field-error" role="alert"></p><div class="dialog-actions"><button id="cancel-dialog" class="button button-outline" type="button">Cancelar</button><button id="save-button" class="button button-primary" type="submit">Guardar producto</button></div></form></dialog>
+</body>
+</html>
