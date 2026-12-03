@@ -12,7 +12,7 @@ const mandatory = ['JWT_SECRET', 'ADMIN_EMAIL', 'ADMIN_PASSWORD'];
 const missing = mandatory.filter((name) => !process.env[name]);
 
 if (missing.length) {
-  console.error(`Faltan variables obligatorias en .env: ${missing.join(', ')}`);
+  console.error(`Faltan variables obligatorias: ${missing.join(', ')}`);
   process.exit(1);
 }
 
@@ -23,42 +23,38 @@ if (Buffer.byteLength(process.env.JWT_SECRET) < 32) {
 
 const app = express();
 
+// Configuración de CORS
 const allowedOrigins = (process.env.CORS_ORIGIN || '')
   .split(',')
   .map((origin) => origin.trim())
   .filter(Boolean);
 
 app.use(cors({ origin: allowedOrigins }));
+
+// Interpretar peticiones JSON
 app.use(bodyParser.json({ limit: '100kb' }));
 
-app.get('/', (req, res) => {
-  res.json({ message: 'API TechLab funcionando' });
-});
+// Mostrar el frontend desde la carpeta public
+app.use(express.static('public'));
 
+// Rutas de la API REST
 app.use('/api/products', productsRouter);
 app.use('/auth', authRouter);
 
+// Manejo de rutas inexistentes
 app.use((req, res) => {
-  res.status(404).json({ error: 'Ruta no encontrada.' });
+  res.status(404).json({
+    error: 'Ruta no encontrada.'
+  });
 });
 
+// Manejo global de errores
 app.use(errorHandler);
 
 // Exportar Express para Vercel
 export default app;
 
 // Iniciar servidor solamente en entorno local
-if (!process.env.VERCEL) {
-  const port = Number(process.env.PORT) || 3000;
-
-  app.listen(port, () => {
-    console.log(`API en http://localhost:${port}`);
-  });
-}
-
-
-
-
 if (!process.env.VERCEL) {
   const port = Number(process.env.PORT) || 3000;
 
